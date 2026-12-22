@@ -1,5 +1,5 @@
 /** App release metadata — bump when shipping. */
-export const APP_VERSION = "1.5";
+export const APP_VERSION = "1.6";
 export const APP_BUILD_DATE = "2026_1222";
 export const APP_COPYRIGHT_HOLDER = "ProjectBrain.dev";
 

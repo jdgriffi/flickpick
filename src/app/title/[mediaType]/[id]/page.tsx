@@ -6,7 +6,8 @@ import { MovieGrid } from "@/components/MovieGrid";
 import { ScoreBadge } from "@/components/ScoreBadge";
 import { SiteFooter } from "@/components/SiteFooter";
 import { VibeChips } from "@/components/VibeChips";
-import { backdropUrl, posterUrl, profileUrl, providerLogoUrl, providerUrl } from "@/lib/constants";
+import { backdropUrl, posterUrl, profileUrl, providerLogoUrl } from "@/lib/constants";
+import { watchLink } from "@/lib/watch-links";
 import {
   formatRuntime,
   formatWatchSeasons,
@@ -269,6 +270,7 @@ export default async function TitleDetailPage({ params }: PageProps) {
                     {group.offers.map((offer) => {
                       const seasons = formatWatchSeasons(offer.seasons);
                       const logo = providerLogoUrl(offer.logoPath);
+                      const link = watchLink(offer, detail.title, detail.year);
                       return (
                         <li key={`${offer.name}-${offer.monetization}`}>
                           <span className="detail__watch-logo" aria-hidden>
@@ -288,12 +290,17 @@ export default async function TitleDetailPage({ params }: PageProps) {
                             )}
                           </span>
                           <span className="detail__watch-copy">
-                            {providerUrl(offer.name) ? (
+                            {link ? (
                               <a
-                                className="detail__watch-name"
-                                href={providerUrl(offer.name)!}
+                                className="detail__watch-name detail__watch-link"
+                                href={link.url}
                                 target="_blank"
                                 rel="noopener noreferrer"
+                                title={
+                                  link.isSearch
+                                    ? `Search ${offer.name} for ${detail.title}`
+                                    : `Open ${offer.name}`
+                                }
                               >
                                 {offer.name}
                               </a>
@@ -309,6 +316,14 @@ export default async function TitleDetailPage({ params }: PageProps) {
                 </div>
               ))}
             </div>
+          )}
+          {detail.watchPageUrl && (
+            <p className="detail__watch-more">
+              <a href={detail.watchPageUrl} target="_blank" rel="noopener noreferrer">
+                See all watch options on TMDB
+              </a>{" "}
+              · Availability data from JustWatch
+            </p>
           )}
         </section>
 

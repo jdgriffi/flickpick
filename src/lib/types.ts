@@ -139,6 +139,8 @@ export type TitleDetail = {
   releaseDate: string | null;
   watchOffers: WatchOffer[];
   watchNote: string | null;
+  /** TMDB's US watch page for this title (JustWatch data with real per-service links). */
+  watchPageUrl: string | null;
   /** Vibes: TMDB keywords, topped up with genres when sparse. */
   vibes: VibeTag[];
   /** TMDB recommendations (falls back to similar). */

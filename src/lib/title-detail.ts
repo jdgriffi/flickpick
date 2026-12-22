@@ -184,6 +184,8 @@ type TmdbProvider = {
 };
 
 type TmdbRegionProviders = {
+  /** TMDB watch page for the title in this region. */
+  link?: string;
   flatrate?: TmdbProvider[];
   free?: TmdbProvider[];
   ads?: TmdbProvider[];
@@ -461,6 +463,7 @@ function demoDetail(mediaType: MediaType, id: number): TitleDetail | null {
       logoPath: null,
     })),
     watchNote: "Demo mode — add TMDB_API_KEY for full credits and live watch data.",
+    watchPageUrl: null,
     vibes: demoVibes(mediaType),
     similar: demoRelated(mediaType, item.id),
     demo: true,
@@ -604,6 +607,7 @@ export async function getTitleDetail(mediaType: MediaType, id: number): Promise<
     releaseDate: primaryDate ?? null,
     watchOffers,
     watchNote,
+    watchPageUrl: details["watch/providers"]?.results?.US?.link ?? null,
     vibes: buildVibes(
       details,
       (details.genres ?? []).map((g) => ({ id: g.id, name: g.name })),

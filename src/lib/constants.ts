@@ -321,41 +321,6 @@ export function providerLogoUrl(path: string | null, size = PROVIDER_LOGO_SIZE):
   return tmdbImageUrl(path, size);
 }
 
-/** Public landing pages for the services shown under "Where to watch", keyed by display name. */
-const PROVIDER_URLS: Record<string, string> = {
-  Netflix: "https://www.netflix.com",
-  Prime: "https://www.primevideo.com",
-  "Disney+": "https://www.disneyplus.com",
-  "HBO Max": "https://www.hbomax.com",
-  Hulu: "https://www.hulu.com",
-  "Apple TV+": "https://tv.apple.com",
-  "Apple TV": "https://tv.apple.com",
-  "Paramount+": "https://www.paramountplus.com",
-  Peacock: "https://www.peacocktv.com",
-  BritBox: "https://www.britbox.com",
-  Starz: "https://www.starz.com",
-  "AMC+": "https://www.amcplus.com",
-  "MGM+": "https://www.mgmplus.com",
-  Criterion: "https://www.criterionchannel.com",
-  Crunchyroll: "https://www.crunchyroll.com",
-  "Hallmark+": "https://www.hallmarkmoviesnow.com",
-  Tubi: "https://tubitv.com",
-  Pluto: "https://pluto.tv",
-  Freevee: "https://www.amazon.com/freevee",
-  Roku: "https://therokuchannel.roku.com",
-  Plex: "https://watch.plex.tv",
-  Crackle: "https://www.crackle.com",
-  YouTube: "https://www.youtube.com/movies",
-  "Google Play Movies": "https://play.google.com/store/movies",
-  "Fandango at Home": "https://www.fandangoathome.com",
-  Vudu: "https://www.fandangoathome.com",
-};
-
-/** Landing page for a provider, or null when we don't know one. */
-export function providerUrl(name: string): string | null {
-  return PROVIDER_URLS[name] ?? null;
-}
-
 export function genresFor(mediaType: MediaType): Genre[] {
   return mediaType === "tv" ? TV_GENRES : MOVIE_GENRES;
 }
