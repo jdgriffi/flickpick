@@ -317,12 +317,21 @@ export default async function TitleDetailPage({ params }: PageProps) {
               ))}
             </div>
           )}
-          {detail.watchPageUrl && (
+          {offerGroups.length > 0 && (
             <p className="detail__watch-more">
-              <a href={detail.watchPageUrl} target="_blank" rel="noopener noreferrer">
-                See all watch options on TMDB
+              Data from{" "}
+              <a
+                href={detail.watchPageUrl ?? "https://www.themoviedb.org/"}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                TMDB
               </a>{" "}
-              · Availability data from JustWatch
+              and{" "}
+              <a href="https://www.justwatch.com/" target="_blank" rel="noopener noreferrer">
+                JustWatch
+              </a>
+              .
             </p>
           )}
         </section>

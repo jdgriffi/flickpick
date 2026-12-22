@@ -1276,8 +1276,14 @@ a {
 }
 
 .detail__watch-more a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.detail__watch-more a:hover,
+.detail__watch-more a:focus-visible {
   color: var(--accent);
-  font-weight: 600;
 }
 
 .detail__watch-seasons {
