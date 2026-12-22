@@ -62,6 +62,9 @@ const LINKS: Record<string, LinkSpec> = {
     search: (q) => `https://www.crunchyroll.com/search?q=${q}`,
   },
   "hallmark+": { home: "https://www.hallmarkplus.com" },
+  // Live TV (sign-in required, no public search URL)
+  fubotv: { home: "https://www.fubo.tv" },
+  fubo: { home: "https://www.fubo.tv" },
 
   // Free / ad-supported
   tubi: { home: "https://tubitv.com", search: (q) => `https://tubitv.com/search/${q}` },
@@ -107,6 +110,7 @@ const ID_KEYS: Record<number, string> = {
   10: "amazon video",
   68: "microsoft store",
   192: "youtube",
+  257: "fubotv",
   457: "vix",
   486: "spectrum on demand",
 };
