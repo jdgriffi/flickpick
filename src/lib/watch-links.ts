@@ -16,14 +16,11 @@ type LinkSpec = {
   home: string;
   /** Build a search URL from an already-encoded query. Omit when no stable search URL exists. */
   search?: (q: string) => string;
-  /** Stores and search engines match better with the year; in-app searches often don't. */
-  withYear?: boolean;
 };
 
 const amazonSearch: LinkSpec = {
   home: "https://www.amazon.com/gp/video/storefront",
   search: (q) => `https://www.amazon.com/s?k=${q}&i=instant-video`,
-  withYear: true,
 };
 
 const appleSearch: LinkSpec = {
@@ -84,20 +81,17 @@ const LINKS: Record<string, LinkSpec> = {
   "google play movies": {
     home: "https://play.google.com/store/movies",
     search: (q) => `https://play.google.com/store/search?q=${q}&c=movies`,
-    withYear: true,
-  },
+    },
   youtube: {
     home: "https://www.youtube.com/movies",
     search: (q) => `https://www.youtube.com/results?search_query=${q}`,
-    withYear: true,
-  },
+    },
   "fandango at home": fandangoSearch,
   vudu: fandangoSearch,
   "microsoft store": {
     home: "https://www.microsoft.com/en-us/store/movies-and-tv",
     search: (q) => `https://www.microsoft.com/en-us/search/shop/movies?q=${q}`,
-    withYear: true,
-  },
+    },
   "spectrum on demand": { home: "https://ondemand.spectrum.net" },
 };
 
@@ -123,15 +117,17 @@ export type WatchLink = {
   isSearch: boolean;
 };
 
+/**
+ * Searches use the title alone: adding the year made store searches (e.g. Google
+ * Play) return nothing for titles they carry.
+ */
 export function watchLink(
   offer: Pick<WatchOffer, "providerId" | "name">,
   title: string,
-  year: string | number | null | undefined,
 ): WatchLink | null {
   const spec = LINKS[offer.name.toLowerCase()] ?? LINKS[ID_KEYS[offer.providerId] ?? ""];
   if (!spec) return null;
   if (!spec.search) return { url: spec.home, isSearch: false };
 
-  const query = spec.withYear && year ? `${title} ${year}` : title;
-  return { url: spec.search(encodeURIComponent(query)), isSearch: true };
+  return { url: spec.search(encodeURIComponent(title)), isSearch: true };
 }

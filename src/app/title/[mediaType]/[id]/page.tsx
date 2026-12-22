@@ -270,7 +270,7 @@ export default async function TitleDetailPage({ params }: PageProps) {
                     {group.offers.map((offer) => {
                       const seasons = formatWatchSeasons(offer.seasons);
                       const logo = providerLogoUrl(offer.logoPath);
-                      const link = watchLink(offer, detail.title, detail.year);
+                      const link = watchLink(offer, detail.title);
                       return (
                         <li key={`${offer.name}-${offer.monetization}`}>
                           <span className="detail__watch-logo" aria-hidden>
