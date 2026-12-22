@@ -232,6 +232,7 @@ export function TitleSearch({
                                       alt=""
                                       width={36}
                                       height={54}
+                                      unoptimized
                                       className="title-search__avatar-img"
                                     />
                                   ) : (
@@ -280,6 +281,7 @@ export function TitleSearch({
                                       alt=""
                                       width={36}
                                       height={36}
+                                      unoptimized
                                       className="title-search__avatar-img"
                                     />
                                   ) : (

@@ -54,6 +54,7 @@ export function MovieCard({
                 src={poster}
                 alt=""
                 fill
+                unoptimized
                 sizes="(max-width: 640px) 45vw, (max-width: 1024px) 22vw, 180px"
                 className="movie__img"
                 onError={() => setImgFailed(true)}

@@ -11,6 +11,7 @@ import {
   saveBrowseSnapshot,
 } from "@/lib/browse-session";
 import {
+  AUTO_LOAD_CAP,
   INITIAL_PAGE_COUNT,
   LOAD_MORE_PAGE_COUNT,
   MAX_EMPTY_BATCH_STREAK,
@@ -25,6 +26,10 @@ type DiscoverPayload = DiscoverResponse & { error?: string };
 
 const movieKey = (m: Movie) => `${m.mediaType}-${m.id}`;
 
+/** Cap for a restored list: the next multiple of AUTO_LOAD_CAP at or above its length. */
+const capFor = (count: number) =>
+  Math.max(AUTO_LOAD_CAP, Math.ceil(count / AUTO_LOAD_CAP) * AUTO_LOAD_CAP);
+
 const isAbort = (err: unknown) => err instanceof DOMException && err.name === "AbortError";
 
 const errorMessage = (err: unknown) =>
@@ -38,6 +43,8 @@ export function FlickPickApp() {
   const [initialLoading, setInitialLoading] = useState(true);
   const [loadingMore, setLoadingMore] = useState(false);
   const [autoPaused, setAutoPaused] = useState(false);
+  /** Auto-loading stops once the list reaches this many titles; "Load more" raises it. */
+  const [capLimit, setCapLimit] = useState(AUTO_LOAD_CAP);
 
   const queryKey = useMemo(() => buildBrowseQueryKey(filters), [filters]);
   const items = useMemo(
@@ -46,6 +53,8 @@ export function FlickPickApp() {
   );
   const cursor = results ? nextCursor(results.batches) : null;
   const atEnd = results != null && cursor == null;
+  const capReached = items.length >= capLimit;
+  const paused = autoPaused || capReached;
 
   const scrollRestoreRef = useRef<number | null>(null);
   const didRestoreScrollRef = useRef(false);
@@ -70,6 +79,7 @@ export function FlickPickApp() {
       setFilters(snap.filters);
       if (snap.results) {
         setResults(snap.results);
+        setCapLimit(capFor(flattenBatches(snap.results.batches).length));
         cachedQueryKeyRef.current = snap.queryKey;
         setInitialLoading(false);
       }
@@ -90,6 +100,7 @@ export function FlickPickApp() {
       emptyStreakRef.current = 0;
       setLoadingMore(false);
       setAutoPaused(false);
+      setCapLimit(AUTO_LOAD_CAP);
       setInitialLoading(true);
       setError(null);
 
@@ -178,7 +189,7 @@ export function FlickPickApp() {
    * there are 20 or fewer titles left below, so pull the next page.
    */
   useEffect(() => {
-    if (!sessionReady || initialLoading || autoPaused || cursor == null) return;
+    if (!sessionReady || initialLoading || paused || cursor == null) return;
     const node = triggerRef.current;
     if (!node) return;
 
@@ -190,17 +201,17 @@ export function FlickPickApp() {
     );
     observer.observe(node);
     return () => observer.disconnect();
-  }, [sessionReady, initialLoading, autoPaused, cursor, items.length]);
+  }, [sessionReady, initialLoading, paused, cursor, items.length]);
 
   /**
    * With no cards there's nothing for the observer to watch, so keep pulling
    * directly. Happens when client-side filtering rejects an entire batch.
    */
   useEffect(() => {
-    if (!sessionReady || initialLoading || autoPaused || loadingMore) return;
+    if (!sessionReady || initialLoading || paused || loadingMore) return;
     if (items.length > 0 || cursor == null) return;
     loadMoreRef.current();
-  }, [sessionReady, initialLoading, autoPaused, loadingMore, items.length, cursor]);
+  }, [sessionReady, initialLoading, paused, loadingMore, items.length, cursor]);
 
   useEffect(() => {
     if (!sessionReady) return;
@@ -258,12 +269,14 @@ export function FlickPickApp() {
     didRestoreScrollRef.current = true;
     scrollRestoreRef.current = null;
     setFilters(next);
+    // Results reset to a single batch, so the old scroll depth no longer exists.
     window.scrollTo(0, 0);
   }
 
   function handleResumeAutoLoad() {
     emptyStreakRef.current = 0;
     setAutoPaused(false);
+    if (capReached) setCapLimit(items.length + AUTO_LOAD_CAP);
     setError(null);
     loadMore();
   }
@@ -307,7 +320,7 @@ export function FlickPickApp() {
           </p>
         )}
 
-        {autoPaused && cursor != null && !loadingMore && (
+        {paused && cursor != null && !loadingMore && !initialLoading && (
           <div className="feed-status">
             <button type="button" className="btn" onClick={handleResumeAutoLoad}>
               Load more
@@ -320,7 +333,7 @@ export function FlickPickApp() {
         )}
       </main>
 
-      {atEnd && <SiteFooter imdbViaOmdb={results?.scoreSource === "imdb"} />}
+      {(atEnd || (paused && !initialLoading)) && <SiteFooter imdbViaOmdb={results?.scoreSource === "imdb"} />}
     </div>
   );
 }

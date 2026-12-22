@@ -274,6 +274,12 @@ export const INITIAL_PAGE_COUNT = 2;
 /** Each infinite-scroll top-up pulls one TMDB page (20 titles). */
 export const LOAD_MORE_PAGE_COUNT = 1;
 
+/**
+ * Infinite scroll stops after this many titles and shows "Load more" plus the footer.
+ * Each click allows another stretch of this size.
+ */
+export const AUTO_LOAD_CAP = 250;
+
 /** Fetch the next batch once the user is within this many titles of the end. */
 export const SCROLL_TRIGGER_REMAINING = 20;
 
@@ -293,24 +299,61 @@ export const PROFILE_SIZE = "w185";
 export const PROVIDER_LOGO_SIZE = "w45";
 export const IMAGE_BASE = "https://image.tmdb.org/t/p";
 
+export function tmdbImageUrl(path: string | null | undefined, size: string): string | null {
+  const normalizedPath = path?.trim().replace(/^\/+/, "");
+  if (!normalizedPath) return null;
+  return `${IMAGE_BASE}/${size}/${normalizedPath}`;
+}
+
 export function posterUrl(path: string | null, size = POSTER_SIZE): string | null {
-  if (!path) return null;
-  return `${IMAGE_BASE}/${size}${path}`;
+  return tmdbImageUrl(path, size);
 }
 
 export function backdropUrl(path: string | null, size = BACKDROP_SIZE): string | null {
-  if (!path) return null;
-  return `${IMAGE_BASE}/${size}${path}`;
+  return tmdbImageUrl(path, size);
 }
 
 export function profileUrl(path: string | null, size = PROFILE_SIZE): string | null {
-  if (!path) return null;
-  return `${IMAGE_BASE}/${size}${path}`;
+  return tmdbImageUrl(path, size);
 }
 
 export function providerLogoUrl(path: string | null, size = PROVIDER_LOGO_SIZE): string | null {
-  if (!path) return null;
-  return `${IMAGE_BASE}/${size}${path}`;
+  return tmdbImageUrl(path, size);
+}
+
+/** Public landing pages for the services shown under "Where to watch", keyed by display name. */
+const PROVIDER_URLS: Record<string, string> = {
+  Netflix: "https://www.netflix.com",
+  Prime: "https://www.primevideo.com",
+  "Disney+": "https://www.disneyplus.com",
+  "HBO Max": "https://www.hbomax.com",
+  Hulu: "https://www.hulu.com",
+  "Apple TV+": "https://tv.apple.com",
+  "Apple TV": "https://tv.apple.com",
+  "Paramount+": "https://www.paramountplus.com",
+  Peacock: "https://www.peacocktv.com",
+  BritBox: "https://www.britbox.com",
+  Starz: "https://www.starz.com",
+  "AMC+": "https://www.amcplus.com",
+  "MGM+": "https://www.mgmplus.com",
+  Criterion: "https://www.criterionchannel.com",
+  Crunchyroll: "https://www.crunchyroll.com",
+  "Hallmark+": "https://www.hallmarkmoviesnow.com",
+  Tubi: "https://tubitv.com",
+  Pluto: "https://pluto.tv",
+  Freevee: "https://www.amazon.com/freevee",
+  Roku: "https://therokuchannel.roku.com",
+  Plex: "https://watch.plex.tv",
+  Crackle: "https://www.crackle.com",
+  YouTube: "https://www.youtube.com/movies",
+  "Google Play Movies": "https://play.google.com/store/movies",
+  "Fandango at Home": "https://www.fandangoathome.com",
+  Vudu: "https://www.fandangoathome.com",
+};
+
+/** Landing page for a provider, or null when we don't know one. */
+export function providerUrl(name: string): string | null {
+  return PROVIDER_URLS[name] ?? null;
 }
 
 export function genresFor(mediaType: MediaType): Genre[] {

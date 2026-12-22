@@ -6,7 +6,7 @@ import { MovieGrid } from "@/components/MovieGrid";
 import { ScoreBadge } from "@/components/ScoreBadge";
 import { SiteFooter } from "@/components/SiteFooter";
 import { VibeChips } from "@/components/VibeChips";
-import { backdropUrl, posterUrl, profileUrl, providerLogoUrl } from "@/lib/constants";
+import { backdropUrl, posterUrl, profileUrl, providerLogoUrl, providerUrl } from "@/lib/constants";
 import {
   formatRuntime,
   formatWatchSeasons,
@@ -116,7 +116,15 @@ export default async function TitleDetailPage({ params }: PageProps) {
     <div className="detail">
       <div className="detail__backdrop" aria-hidden>
         {backdrop ? (
-          <Image src={backdrop} alt="" fill priority className="detail__backdrop-img" sizes="100vw" />
+          <Image
+            src={backdrop}
+            alt=""
+            fill
+            priority
+            unoptimized
+            className="detail__backdrop-img"
+            sizes="100vw"
+          />
         ) : null}
         <div className="detail__backdrop-shade" />
       </div>
@@ -132,6 +140,7 @@ export default async function TitleDetailPage({ params }: PageProps) {
                 alt={`${detail.title} poster`}
                 fill
                 priority
+                unoptimized
                 className="detail__poster-img"
                 sizes="(max-width: 640px) 40vw, 220px"
               />
@@ -246,47 +255,6 @@ export default async function TitleDetailPage({ params }: PageProps) {
           </dl>
         </section>
 
-        {people.map((block) =>
-          block.people.length ? (
-            <section key={block.label} className="detail__section">
-              <h2>{block.label}</h2>
-              <p className="detail__credit-hint">Tap someone to find more of their titles.</p>
-              <ul className="detail__people">
-                {block.people.map((person) => {
-                  const photo = profileUrl(person.profilePath);
-                  return (
-                    <li key={`${block.label}-${person.id}-${person.role}`}>
-                      <PersonBrowseButton
-                        person={person}
-                        mediaType={detail.mediaType}
-                        className="detail__person detail__person--button"
-                      >
-                        <div className="detail__person-photo">
-                          {photo ? (
-                            <Image
-                              src={photo}
-                              alt=""
-                              fill
-                              sizes="72px"
-                              className="detail__person-img"
-                            />
-                          ) : (
-                            <span aria-hidden>{personInitials(person.name)}</span>
-                          )}
-                        </div>
-                        <div>
-                          <p className="detail__person-name">{person.name}</p>
-                          <p className="detail__person-role">{person.role}</p>
-                        </div>
-                      </PersonBrowseButton>
-                    </li>
-                  );
-                })}
-              </ul>
-            </section>
-          ) : null,
-        )}
-
         <section className="detail__section">
           <h2>Where to watch</h2>
           {detail.watchNote && <p className="detail__watch-note">{detail.watchNote}</p>}
@@ -310,6 +278,7 @@ export default async function TitleDetailPage({ params }: PageProps) {
                                 alt=""
                                 width={32}
                                 height={32}
+                                unoptimized
                                 className="detail__watch-logo-img"
                               />
                             ) : (
@@ -319,7 +288,18 @@ export default async function TitleDetailPage({ params }: PageProps) {
                             )}
                           </span>
                           <span className="detail__watch-copy">
-                            <span className="detail__watch-name">{offer.name}</span>
+                            {providerUrl(offer.name) ? (
+                              <a
+                                className="detail__watch-name"
+                                href={providerUrl(offer.name)!}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                              >
+                                {offer.name}
+                              </a>
+                            ) : (
+                              <span className="detail__watch-name">{offer.name}</span>
+                            )}
                             {seasons && <span className="detail__watch-seasons">{seasons}</span>}
                           </span>
                         </li>
@@ -331,6 +311,48 @@ export default async function TitleDetailPage({ params }: PageProps) {
             </div>
           )}
         </section>
+
+        {people.map((block) =>
+          block.people.length ? (
+            <section key={block.label} className="detail__section">
+              <h2>{block.label}</h2>
+              <p className="detail__credit-hint">Tap someone to find more of their titles.</p>
+              <ul className="detail__people">
+                {block.people.map((person) => {
+                  const photo = profileUrl(person.profilePath);
+                  return (
+                    <li key={`${block.label}-${person.id}-${person.role}`}>
+                      <PersonBrowseButton
+                        person={person}
+                        mediaType={detail.mediaType}
+                        className="detail__person detail__person--button"
+                      >
+                        <div className="detail__person-photo">
+                          {photo ? (
+                            <Image
+                              src={photo}
+                              alt=""
+                              fill
+                              unoptimized
+                              sizes="72px"
+                              className="detail__person-img"
+                            />
+                          ) : (
+                            <span aria-hidden>{personInitials(person.name)}</span>
+                          )}
+                        </div>
+                        <div>
+                          <p className="detail__person-name">{person.name}</p>
+                          <p className="detail__person-role">{person.role}</p>
+                        </div>
+                      </PersonBrowseButton>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          ) : null,
+        )}
 
         {detail.similar.length > 0 && (
           <section className="detail__section detail__section--similar">
