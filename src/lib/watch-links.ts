@@ -40,7 +40,12 @@ const LINKS: Record<string, LinkSpec> = {
   prime: amazonSearch,
   "amazon prime video": amazonSearch,
   freevee: amazonSearch,
-  "disney+": { home: "https://www.disneyplus.com" },
+  // Disney+ has no working search URL; a Google search usually lands on the title
+  // with a "Watch on Disney+" button.
+  "disney+": {
+    home: "https://www.disneyplus.com",
+    search: (q) => `https://www.google.com/search?q=${q}+on+disney+plus`,
+  },
   "hbo max": { home: "https://www.hbomax.com" },
   hulu: { home: "https://www.hulu.com", search: (q) => `https://www.hulu.com/search?q=${q}` },
   "apple tv+": appleSearch,
