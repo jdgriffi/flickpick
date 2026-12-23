@@ -18,6 +18,7 @@ import {
   SCROLL_TRIGGER_REMAINING,
 } from "@/lib/constants";
 import type { DiscoverResponse, Movie } from "@/lib/types";
+import { BrandMark } from "./BrandMark";
 import { DEFAULT_FILTERS, Filters, type FilterState } from "./Filters";
 import { MovieGrid } from "./MovieGrid";
 import { SiteFooter } from "./SiteFooter";
@@ -287,7 +288,10 @@ export function FlickPickApp() {
         <div className="hero__glow" aria-hidden />
         <div className="hero__inner">
           <p className="hero__kicker">Movie & TV finder</p>
-          <h1 className="brand">FlickPick</h1>
+          <h1 className="brand">
+            <BrandMark className="brand__mark" />
+            <span>FlickPick</span>
+          </h1>
           <p className="hero__tagline">
             Filter movies or TV by genre, rating, decade, and where it streams — then sort by score.
           </p>

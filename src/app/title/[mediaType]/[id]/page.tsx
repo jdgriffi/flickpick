@@ -1,6 +1,8 @@
 import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BackToResults } from "@/components/BackToResults";
+import { BrandMark } from "@/components/BrandMark";
 import { CompanyBrowseChip, PersonBrowseButton } from "@/components/CreditBrowse";
 import { MovieGrid } from "@/components/MovieGrid";
 import { ScoreBadge } from "@/components/ScoreBadge";
@@ -131,7 +133,13 @@ export default async function TitleDetailPage({ params }: PageProps) {
       </div>
 
       <div className="detail__shell">
-        <BackToResults />
+        <nav className="detail__topbar" aria-label="Site">
+          <Link href="/" className="detail__brand">
+            <BrandMark className="detail__brand-mark" />
+            <span>FlickPick</span>
+          </Link>
+          <BackToResults />
+        </nav>
 
         <header className="detail__hero">
           <div className="detail__poster">

@@ -41,7 +41,7 @@ Movie and TV finder: filter TMDB discover results by type, genre, rating, decade
 
 - CSS: block__element class names (`detail__watch-list`, `movie__meta`) in `globals.css`, colors from the `:root` variables (`--ink`, `--accent`, ...). Oswald for brand headings, Figtree for UI.
 - TMDB calls are server-side only (`src/lib/*.ts` via `src/app/api/*`) so keys never reach the client.
-- Icons: `src/app/icon.svg`, `favicon.ico` (16/32/48) and `apple-icon.png` (180), served by Next file convention. The ticket design is the brand mark.
+- Icons: `src/app/icon.svg`, `favicon.ico` (16/32/48) and `apple-icon.png` (180), served by Next file convention. The ticket design is the brand mark; in pages use `<BrandMark />` (`src/components/BrandMark.tsx`, same artwork inline). Change the artwork in both places together.
 
 ## Working in this folder
 

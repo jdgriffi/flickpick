@@ -117,6 +117,16 @@ a {
   text-transform: uppercase;
   color: var(--ink);
   animation: brand-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.16em;
+}
+
+.brand__mark {
+  flex: none;
+  width: 0.86em;
+  height: 0.86em;
 }
 
 .hero__tagline {
@@ -934,9 +944,49 @@ a {
   padding-top: 1.25rem;
 }
 
+.detail__topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1.25rem;
+}
+
+.detail__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 0.3rem 0.75rem 0.3rem 0.55rem;
+  font-family: var(--font-brand);
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-decoration: none;
+  background: rgba(247, 249, 252, 0.82);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(8px);
+}
+
+.detail__brand:hover,
+.detail__brand:focus-visible {
+  border-color: rgba(20, 26, 36, 0.28);
+}
+
+.detail__brand-mark {
+  flex: none;
+  width: 1.6rem;
+  height: 1.6rem;
+}
+
 .detail__back {
   display: inline-flex;
-  margin-bottom: 1.25rem;
+  min-height: 44px;
+  box-sizing: border-box;
+  align-items: center;
   color: var(--ink);
   text-decoration: none;
   font: inherit;
