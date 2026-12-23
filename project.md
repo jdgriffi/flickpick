@@ -60,6 +60,8 @@ Poster clicks open a shareable full-page detail route. Data comes from TMDB deta
 
 **Core:** hero (backdrop/poster, title, year, cert, score), overview, cast + directors/creators, movie runtime / TV seasons·episodes·status·ep runtime, where-to-watch by monetization (stream / free / ads / rent / buy) with best-effort season notes for TV.
 
+**Where to watch** sits between Details and the credits. Each service links to a search for the title on that service (homepage where no search URL works; Disney+ via Google), since TMDB provides no per-service deep links: see `src/lib/watch-links.ts`. A credit line links to the title's TMDB watch page.
+
 **Also included:** genres + certification in the details block; TV networks + first/last air dates; movie theatrical vs digital release dates (from US release types when available).
 
 Cast is capped at 8. **Back to results** restores the last filters, accumulated results (capped ~400 titles), and scroll position via `sessionStorage` (same for browser back to `/`).
@@ -72,8 +74,9 @@ Browse replaces Previous/Next with an accumulating feed:
 
 - First fetch: **40** titles (2 TMDB pages).
 - Auto top-up: when the user is within **20** titles of the end, fetch **+20** (1 TMDB page).
-- After 5 consecutive empty batches (client-side filters rejecting a whole page), auto-load pauses and shows a **Load more** button.
-- Site footer appears only at end-of-results; TMDB attribution also sits in the filter bar so it stays visible while scrolling.
+- Auto-load pauses every **250** titles (`AUTO_LOAD_CAP`) and shows a **Load more** button; each click allows another 250. A restored session rounds its cap up to the next multiple of 250.
+- After 5 consecutive empty batches (client-side filters rejecting a whole page), auto-load also pauses behind **Load more**.
+- The site footer (version, date, TMDB credit) shows whenever auto-load is paused or results end; TMDB attribution also sits in the filter bar so it stays visible while scrolling.
 - Session snapshot key `flickpick:browse-v2` stores discrete batches so truncating for quota still leaves a correct next-page cursor.
 
 **Vibes:** TMDB keywords on the detail page when available, topped up with genres when keywords are sparse. Clicking a chip returns to results filtered by that keyword or genre. Home filters include a **Vibe** typeahead that only lists keywords with discover matches for the current Movies/TV mode (with counts). Keyword discover uses a lower vote-count floor than the default browse gate so niche tags aren’t emptied out.
